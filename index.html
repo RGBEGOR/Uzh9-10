@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Туркестанский край между Февралём и Октябрём 1917 года</title>
+  <link rel="shortcut icon" href="img/ico.png" type="image/png">
+  <style>
+    :root{
+      --bg:#0f1b2b; --card:#13243a; --text:#eaf0f8; --muted:#b7c3d6; --gold:#d4af37;
+      --shadow:0 8px 22px rgba(0,0,0,.35); --good:#51d68a; --bad:#ff6b6b;
+    }
+    *{box-sizing:border-box}
+    html,body{overflow-x:hidden}
+    body{
+      font-family:"Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      margin:0; padding:0;
+      background:url('./img/BG.png') no-repeat center/cover fixed;
+      background-color:var(--bg); color:var(--text);
+    }
+    header{
+      background-color:var(--bg); color:#fff; padding:20px; text-align:center; margin-bottom:20px;
+      border-bottom:1px solid rgba(212,175,55,.35); position:sticky; top:0; z-index:5;
+    }
+    header img{width:65px; margin-right:10px; vertical-align:middle}
+    header h1{display:inline-block; font-size:22px; margin:0; line-height:1.25}
+
+    .container{padding:20px; max-width:900px; margin:0 auto; background:var(--card);
+      border-radius:10px; box-shadow:var(--shadow)}
+
+    p{font-size:18px; color:var(--text); line-height:1.6}
+    ul{margin-left:20px; font-size:18px}
+    ul li{margin:6px 0}
+
+    h2{color:#fff; margin-top:20px; font-size:25px; position:relative}
+    h2::after{content:""; display:block; height:3px; width:84px; margin-top:8px;
+      background:linear-gradient(90deg,transparent,var(--gold),transparent); border-radius:999px}
+
+    .image-container{text-align:center; margin:16px 0}
+    .image-container img{max-width:100%; height:auto; border-radius:10px;
+      transition:transform .3s ease, box-shadow .3s ease; box-shadow:0 6px 16px rgba(0,0,0,.35)}
+    .image-container img:hover{transform:scale(1.04); box-shadow:0 14px 28px rgba(0,0,0,.45)}
+    .image-container .caption{margin-top:8px; font-size:14px; color:var(--muted)}
+
+    .grid-2{display:grid; grid-template-columns:repeat(2,1fr); gap:14px}
+    @media (max-width:880px){.grid-2{grid-template-columns:1fr}}
+
+    .card{background:#0f2136; border:1px solid rgba(212,175,55,.18); border-radius:12px; padding:14px}
+    .callout{
+      border:1px solid rgba(212,175,55,.35); background:#0a1524; border-left:4px solid var(--gold);
+      border-radius:10px; padding:12px 14px; margin:12px 0;
+    }
+    .callout h3{margin:0 0 6px 0; font-size:18px; color:var(--gold); letter-spacing:.3px}
+    .muted{color:var(--muted); font-size:16px}
+
+    .btn{padding:10px 14px; background:transparent; border-radius:8px;
+      border:1px solid var(--gold); color:var(--text); cursor:pointer; transition:.2s ease;
+      display:inline-flex; align-items:center; justify-content:center; white-space:nowrap}
+    .btn:hover{background:rgba(212,175,55,.1); transform:translateY(-1px)}
+    .btn:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+    .form-control{width:100%; padding:10px 12px; border-radius:8px;
+      border:1px solid rgba(212,175,55,.35); background:#0a1524; color:var(--text)}
+    .q-row{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px; align-items:center}
+    .q-row>*{min-width:0}
+    .q-feedback{margin-top:6px; font-size:.95rem}
+    .ok{color:var(--good); font-weight:600}
+    .bad{color:var(--bad); font-weight:600}
+
+    /* Мини-таймлайн */
+    .timeline{position:relative; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin:8px 0}
+    .timeline::before{
+      content:""; position:absolute; left:0; right:0; top:22px; height:3px;
+      background:linear-gradient(90deg,transparent,var(--gold),transparent); opacity:.9; border-radius:999px;
+    }
+    .tl-item{position:relative; padding-top:36px}
+    .tl-dot{
+      position:absolute; top:14px; left:50%; transform:translateX(-50%);
+      width:14px; height:14px; border-radius:50%; background:var(--gold);
+      box-shadow:0 0 0 4px rgba(212,175,55,.2);
+    }
+    .tl-date{font-size:14px; color:var(--muted); margin-bottom:2px; text-align:center}
+    .tl-title{font-weight:700; text-align:center}
+    .tl-text{font-size:15px; color:var(--muted); text-align:center}
+
+    @media (max-width:700px){
+      .container{padding:16px}
+      h2{font-size:22px}
+      p,ul{font-size:17px}
+      .q-row{grid-template-columns:1fr}
+      .btn{width:100%}
+      /* Таймлайн — вертикальная версия */
+      .timeline{grid-template-columns:1fr}
+      .timeline::before{display:none}
+      .tl-item{padding:0 0 0 22px; text-align:left}
+      .tl-dot{left:0; top:6px; transform:none}
+      .tl-date,.tl-title,.tl-text{text-align:left}
+      .tl-item{border-left:3px solid rgba(212,175,55,.35); padding-left:22px; margin-left:6px}
+    }
+
+    footer{text-align:center; padding:10px; background-color:var(--bg); color:#fff;
+      margin-top:20px; border-top:1px solid rgba(212,175,55,.35)}
+
+    section{will-change:transform,opacity}
+    .reveal{opacity:0; transform:translateY(14px); transition:opacity .55s ease, transform .6s ease}
+    .reveal.inview{opacity:1; transform:none}
+  </style>
+</head>
+<body>
+  <header>
+    <img src="./img/LOGO.png" alt="Логотип" title="Логотип">
+    <h1>2.7. Туркестанский край в период между февралём и октябрём  1917 года</h1>
+  </header>
+
+  <div class="container">
+
+    <!-- Ключевая рамка -->
+    <section>
+      <div class="callout">
+        <h3>Для информации</h3>
+        <p>
+          Февраль 1917: падение монархии, отречение Николая II (15 марта), власть — у <strong>Временного правительства</strong>.
+          В Туркестане — политическое пробуждение, рост мусульманских организаций и печати. Октябрь 1917: <strong>большевистский переворот</strong>.
+        </p>
+      </div>
+      <div class="image-container">
+        <img src="./img/K1.png" alt="Митинги и газеты 1917 года">
+        <div class="caption">От эйфории Февраля к турбулентности Октября.</div>
+      </div>
+    </section>
+
+    <!-- Мини-таймлайн -->
+    <section id="timeline">
+      <h2>Таймлайн: 1917 (кратко)</h2>
+      <div class="card">
+        <div class="timeline">
+          <div class="tl-item">
+            <span class="tl-dot"></span>
+            <div class="tl-date">Март 1917</div>
+            <div class="tl-title">Отречение Николая II</div>
+            <div class="tl-text">К власти приходит Временное правительство.</div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-dot"></span>
+            <div class="tl-date">16–23 апреля</div>
+            <div class="tl-title">I курултай мусульман</div>
+            <div class="tl-text">Ташкент: антиколониальные решения, Нац. центр.</div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-dot"></span>
+            <div class="tl-date">Июнь–июль</div>
+            <div class="tl-title">Рост организаций</div>
+            <div class="tl-text">«Шурои Уламо» (июнь), федералисты (июль).</div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-dot"></span>
+            <div class="tl-date">25 октября</div>
+            <div class="tl-title">Октябрьский переворот</div>
+            <div class="tl-text">Большевики берут власть в Петрограде.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- События 1917 -->
+    <section>
+      <h2>События и первые меры</h2>
+      <div class="card">
+        <ul>
+          <li><strong>Февраль–март:</strong> ликвидация старых учреждений, создание исполкомов/«комитетов общественной безопасности».</li>
+          <li><strong>Организации:</strong> март — «Шурои Исломия» (председатель Мунаввар кори Абдурашидханов); июнь — «Шурои Уламо»; июль — Партия туркестанских федералистов.</li>
+          <li><strong>Апрель 1917, Ташкент:</strong> I Всетуркестанский курултай мусульман (16–23 апреля) — против колониализма, за возврат конфискованных земель; создан Центральный совет мусульман (Национальный центр).</li>
+        </ul>
+      </div>
+      <div class="image-container">
+        <img src="./img/K2.png" alt="Съезд мусульман в Ташкенте, весна 1917">
+        <div class="caption">Курултай: попытка объединить разрознённые силы.</div>
+      </div>
+    </section>
+
+    <!-- Правовой поворот -->
+    <section>
+      <h2>Правовой поворот: свобода совести</h2>
+      <div class="card">
+        <p>
+          Временное правительство провозгласило <strong>свободу вероисповедания</strong> (переход без разрешений с 17 лет; выбор
+          веры для детей — за родителями/опекунами). Мусульманская печать обсуждала дисциплину, порядок и обновление школы.
+        </p>
+      </div>
+      <div class="image-container">
+        <img src="./img/K3.png" alt="Газеты 1917 года о свободе совести">
+        <div class="caption">Декларированные свободы и спор о реформах школы.</div>
+      </div>
+    </section>
+
+    <!-- Три власти -->
+    <section>
+      <h2>«Три власти» в Туркестане</h2>
+      <div class="grid-2">
+        <div class="card">
+          <ul>
+            <li><strong>1)</strong> Туркестанский комитет Временного правительства России.</li>
+            <li><strong>2)</strong> Советы рабочих и солдатских депутатов.</li>
+            <li><strong>3)</strong> Национальные структуры: «Шурои Исломия» и Краймуссовет (мусульманский совет).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <p class="muted">
+            Джадиды хотели эволюционных реформ. Но, как писал А. Фитрат, «в России поднимает голову беда — большевистская беда».
+            Лозунг М. Бехбуди: <em>«Права не даются, а завоёвываются!»</em>
+          </p>
+        </div>
+      </div>
+      <div class="image-container">
+        <img src="./img/K4.png" alt="Три центра власти в крае">
+        <div class="caption">Тройственная политическая конфигурация 1917 года.</div>
+      </div>
+    </section>
+
+    <!-- Октябрь -->
+    <section>
+      <h2>К Октябрю</h2>
+      <div class="card">
+        <p>
+          Неудачи в Первой мировой, кризис и голод радикализировали массы. С марта большевики наращивали влияние,
+          <strong>25 октября 1917</strong> в Петрограде взяли власть. Это резко изменило политический баланс и в Туркестане.
+        </p>
+      </div>
+      <div class="image-container">
+        <img src="./img/K5.png" alt="Октябрьский переворот">
+        <div class="caption">Переворот в центре империи — тектонический эффект в регионах.</div>
+      </div>
+    </section>
+
+    <!-- Итоги -->
+    <section>
+      <h2>Итоги темы</h2>
+      <div class="card muted">
+        <p>
+          Февраль дал надежды и инструменты самоорганизации (советы, комитеты, мусульманские центры), Октябрь — сменил правила игры.
+          Туркестан пережил короткий период политического плюрализма и столкнулся с нарастающим давлением новой власти.
+        </p>
+      </div>
+      <div class="image-container">
+        <img src="./img/K6.png" alt="Коллаж: комитеты, советы, курултай, Октябрь">
+        <div class="caption">От надежд к конфликту: динамика 1917 года в крае.</div>
+      </div>
+    </section>
+
+    <!-- Мини-практикум -->
+    <section id="quiz">
+      <h2>Мини-практикум: проверим ключевые факты</h2>
+      <div class="card">
+
+        <div class="q-item">
+          <p><strong>1.</strong> Как называлось правительство, пришедшее к власти после отречения Николая II (март 1917)?</p>
+          <div class="q-row">
+            <input id="q1" type="text" placeholder="Например: Временное правительство" class="form-control">
+            <button class="btn" onclick="checkQ1()">Проверить</button>
+          </div>
+          <div id="q1fb" class="q-feedback"></div>
+        </div>
+
+        <hr style="border:none;height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.6),transparent);margin:12px 0;">
+
+        <div class="q-item">
+          <p><strong>2.</strong> Выберите корректную формулу «трёх властей» в Туркестане (1917):</p>
+          <div class="q-row">
+            <select id="q2" class="form-control">
+              <option value="">— выберите —</option>
+              <option value="right">Туркестанский комитет Временного правительства; Советы; Шурои Исломия/Краймуссовет</option>
+              <option value="wrong1">Госдума; Земства; Политическое агентство России</option>
+              <option value="wrong2">Императорский совет; Сенат; Курии</option>
+            </select>
+            <button class="btn" onclick="checkQ2()">Проверить</button>
+          </div>
+          <div id="q2fb" class="q-feedback"></div>
+        </div>
+
+        <hr style="border:none;height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.6),transparent);margin:12px 0;">
+
+        <div class="q-item">
+          <p><strong>3.</strong> В каком городе прошёл I Всетуркестанский курултай мусульман (16–23 апреля 1917)?</p>
+          <div class="q-row">
+            <select id="q3" class="form-control">
+              <option value="">— выберите —</option>
+              <option value="tashkent">Ташкент</option>
+              <option value="samarkand">Самарканд</option>
+              <option value="orenburg">Оренбург</option>
+            </select>
+            <button class="btn" onclick="checkQ3()">Проверить</button>
+          </div>
+          <div id="q3fb" class="q-feedback"></div>
+        </div>
+
+        <hr style="border:none;height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.6),transparent);margin:12px 0;">
+
+        <div class="q-item">
+          <p><strong>4.</strong> Как называлась мусульманская организация, созданная в марте 1917 года в Ташкенте (председатель — Мунаввар кори)?</p>
+          <div class="q-row">
+            <input id="q4" type="text" placeholder="Введите название (напр.: Шурои Исломия)" class="form-control">
+            <button class="btn" onclick="checkQ4()">Проверить</button>
+          </div>
+          <div id="q4fb" class="q-feedback"></div>
+        </div>
+
+        <hr style="border:none;height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.6),transparent);margin:12px 0;">
+
+        <div class="q-item">
+          <p><strong>5.</strong> Укажите дату октябрьского переворота (по старому стилю):</p>
+          <div class="q-row">
+            <input id="q5" type="text" placeholder="Например: 25 октября 1917" class="form-control">
+            <button class="btn" onclick="checkQ5()">Проверить</button>
+          </div>
+          <div id="q5fb" class="q-feedback"></div>
+        </div>
+
+      </div>
+      <p class="muted" style="margin-top:10px;">Подсказка: смотрите разделы «События и первые меры», «Три власти», «К Октябрю».</p>
+    </section>
+
+  </div>
+
+  <footer>
+    &copy; 2025–2026 Блочный проект GPT/Leader — «Туркестан, 1917»
+  </footer>
+
+  <script>
+    // Проверки мини-практикума
+    function normalize(s){ return (s||'').toLowerCase().replaceAll('ё','е').trim(); }
+
+    function checkQ1(){
+      const val = normalize(document.getElementById('q1').value);
+      const fb = document.getElementById('q1fb');
+      if(!val){ fb.innerHTML = '<span class="bad">Введите ответ.</span>'; return; }
+      const ok = ['временное правительство','временное-правительство','vremennoe pravitelstvo'];
+      if(ok.includes(val)){
+        fb.innerHTML = '<span class="ok">Верно!</span> После отречения власть приняло <strong>Временное правительство</strong>.';
+      } else {
+        fb.innerHTML = '<span class="bad">Не совсем.</span> Подумайте о правительстве, сменившем монархию в марте 1917.';
+      }
+    }
+
+    function checkQ2(){
+      const val = document.getElementById('q2').value;
+      const fb = document.getElementById('q2fb');
+      if(!val){ fb.innerHTML = '<span class="bad">Сделайте выбор.</span>'; return; }
+      if(val === 'right'){
+        fb.innerHTML = '<span class="ok">Верно!</span> Комитет Временного правительства + Советы + Шурои Исломия/Краймуссовет.';
+      } else {
+        fb.innerHTML = '<span class="bad">Неверно.</span> Сопоставьте с разделом «Три власти».';
+      }
+    }
+
+    function checkQ3(){
+      const val = document.getElementById('q3').value;
+      const fb = document.getElementById('q3fb');
+      if(!val){ fb.innerHTML = '<span class="bad">Сделайте выбор.</span>'; return; }
+      if(val === 'tashkent'){
+        fb.innerHTML = '<span class="ok">Верно!</span> Курултай прошёл в <strong>Ташкенте</strong> (16–23 апреля 1917).';
+      } else {
+        fb.innerHTML = '<span class="bad">Неверно.</span> Проверьте место проведения курултая.';
+      }
+    }
+
+    function checkQ4(){
+      const val = normalize(document.getElementById('q4').value);
+      const fb = document.getElementById('q4fb');
+      if(!val){ fb.innerHTML = '<span class="bad">Введите название.</span>'; return; }
+      const ok = ['шурои исламия','шурои исламиа','шуро-и исламия','shuroi islomiya','шурои исломия','шуро-и исломия','islomiya'];
+      if(ok.includes(val)){
+        fb.innerHTML = '<span class="ok">Верно!</span> Организация называлась <strong>«Шурои Исломия»</strong>.';
+      } else {
+        fb.innerHTML = '<span class="bad">Не совсем.</span> Подсказка: «Исламский совет» на местном языке.';
+      }
+    }
+
+    function checkQ5(){
+      const raw = normalize(document.getElementById('q5').value);
+      const val = raw.replaceAll('.', ' ').replaceAll('-', ' ').replace(/\s+/g,' ').trim();
+      const fb = document.getElementById('q5fb');
+      if(!val){ fb.innerHTML = '<span class="bad">Введите дату.</span>'; return; }
+      const ok = ['25 октября 1917','25  октября 1917','25 october 1917','25 oct 1917','октябрь 1917','25 10 1917'];
+      if(ok.includes(val) || /25\s+окт(ябр[ья]?|)\s+1917/.test(val)){
+        fb.innerHTML = '<span class="ok">Верно!</span> Переворот — <strong>25 октября 1917</strong> (ст. стиль).';
+      } else {
+        fb.innerHTML = '<span class="bad">Неверно.</span> Вспомните дату по старому стилю.';
+      }
+    }
+
+    // Плавное появление секций при скролле
+    const sections = Array.from(document.querySelectorAll('section'));
+    sections.forEach(s => s.classList.add('reveal'));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if(e.isIntersecting){ e.target.classList.add('inview'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -5% 0px' });
+    sections.forEach(s => io.observe(s));
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
